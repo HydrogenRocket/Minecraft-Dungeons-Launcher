@@ -44,12 +44,12 @@ def _fmt_bytes(n: int) -> str:
 
 
 class MainWindow(QMainWindow):
-    def __init__(self) -> None:
+    def __init__(self, install_dir: Path | None = None) -> None:
         super().__init__()
         self.setWindowTitle("Minecraft Dungeons Launcher")
         self.setFixedSize(440, 300)
 
-        self._install_dir = DEFAULT_INSTALL_DIR
+        self._install_dir = (install_dir or DEFAULT_INSTALL_DIR).absolute()
         self._meta: dict | None = None
         self._download_worker: DownloadWorker | None = None
         self._meta_worker: MetadataWorker | None = None
@@ -78,6 +78,10 @@ class MainWindow(QMainWindow):
         self._version_label = QLabel("Checking for updates…")
         self._version_label.setObjectName("subtitle")
         layout.addWidget(self._version_label)
+
+        self._install_dir_label = QLabel(f"Install folder:\n{self._install_dir}")
+        self._install_dir_label.setObjectName("install_dir")
+        layout.addWidget(self._install_dir_label)
 
         self._not_downloaded_label = QLabel("Minecraft Dungeons is not downloaded.")
         self._not_downloaded_label.setObjectName("status")
